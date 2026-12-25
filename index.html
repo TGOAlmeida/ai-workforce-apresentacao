@@ -22,13 +22,14 @@ html[data-layout="mobile"] .wrap{max-width:580px;padding:0 16px}html[data-layout
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.top,.directory,.actions,.profile-actions,.toast,.prompt .btn{display:none!important}.wrap{max-width:none;padding:0}.hero{background:white;color:#111;border:1px solid #ccc;box-shadow:none;padding:20px}.hero h1 span,.hero .eyebrow,.hero p,.d-node span,.d-team,.diagram{color:#184d43}.diagram{display:none}.hero{grid-template-columns:1fr}.section{padding-top:22px}.catalog{display:block}.profile{box-shadow:none}.stat,.step,.profile,.skill,.govern{break-inside:avoid}.prompt{background:white;color:#111;border:1px solid #ccc}.prompt p,.prompt textarea{color:#111;background:white}.footer{margin-top:20px}.stats{grid-template-columns:repeat(4,1fr)}}
 .agent-picker{margin-top:10px}.agent-picker summary{display:list-item;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:white;padding:11px;color:var(--ink);font-size:13px;font-weight:700}.agent-picker[open] .agent-list{display:block;max-height:min(360px,45vh);margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:4px}.agent-picker .identity small{color:var(--sub)}
+.version-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.version-filters .select{padding-right:8px}.version-panel{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(14px,3vw,28px)}.version-key{display:flex;gap:16px;font-size:13px;font-weight:700;margin-bottom:16px}.series-agents{--series:#176c59;color:var(--series)}.series-skills{--series:#7745a0;color:var(--series)}.version-scroll{overflow-x:auto}.version-chart{position:relative;height:230px;min-width:var(--chart-width);margin:0 12px 12px 30px}.version-plot{position:absolute;inset:10px 0 38px}.version-plot svg{position:absolute;width:100%;height:100%;overflow:visible;pointer-events:none}.chart-grid{position:absolute;left:0;right:0;border-top:1px solid var(--line);top:var(--y)}.chart-grid span{position:absolute;right:calc(100% + 8px);top:-9px;color:var(--sub);font-size:11px}.version-point{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:2px solid var(--series);border-radius:999px;background:white;color:var(--series);min-width:26px;height:26px;padding:0 4px;font-size:11px;font-weight:800;cursor:pointer}.version-point[aria-pressed="true"]{background:var(--series);color:white}.version-tick{position:absolute;left:var(--x);bottom:0;transform:translateX(-50%);font-size:11px;color:var(--sub);white-space:nowrap}.version-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px 18px;padding-left:20px;margin-bottom:0}.version-results button{border:0;background:none;color:#176c59;text-align:left;padding:3px 0;cursor:pointer;text-decoration:underline}.version-results small{display:block;color:var(--sub)}@media(max-width:740px){.nav a{font-size:11px;padding-inline:4px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir ao conteúdo</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio" aria-label="AI Workforce, início"><span class="mark" aria-hidden="true">✳</span><span>AI Workforce</span></a>
-<nav class="nav" aria-label="Seções"><a href="#inicio">Visão geral</a><a href="#como-usar">Como usar</a><a href="#equipe">Equipe &amp; skills</a></nav>
+<nav class="nav" aria-label="Seções"><a href="#inicio">Visão geral</a><a href="#como-usar">Como usar</a><a href="#equipe">Equipe &amp; skills</a><a href="#versoes">Versões</a></nav>
 <a class="repo-link" href="https://github.com/TGOAlmeida/ai-workforce" target="_blank" rel="noopener">GitHub ↗</a>
 </div></header>
 <main class="wrap" id="conteudo">
@@ -71,11 +72,26 @@ Proponha a equipe, os responsáveis, critérios de aceite e um plano. Registre l
 <aside class="directory" aria-label="Seleção de agentes">
 <h3>Diretório</h3><div class="search"><input id="search" type="search" aria-controls="agent-list" placeholder="Ex.: FinOps, AWS, QA..." aria-label="Buscar agentes e skills" autocomplete="off"></div>
 <label class="label" for="group">Área de atuação</label><select id="group" class="select"></select>
+<div class="version-filters">
+<div><label class="label" for="agent-version">Versão do agente</label><select id="agent-version" class="select"></select></div>
+<div><label class="label" for="skill-version">Versão da skill</label><select id="skill-version" class="select"></select></div>
+</div>
 <div class="count" id="result-count" role="status" aria-live="polite"></div>
 <details class="agent-picker" id="agent-picker"><summary id="picker-label">Selecionar especialista</summary>
 <div class="agent-list" id="agent-list" aria-label="Agentes encontrados"></div></details>
 </aside>
 <article class="profile" id="profile" aria-label="Perfil do agente selecionado"></article>
+</div>
+</section>
+<section class="section" id="versoes" aria-labelledby="versions-title">
+<div class="section-head"><div><h2 id="versions-title">Linha de versões</h2></div><p>Selecione um ponto para ver os agentes ou skills naquela versão. O gráfico mostra as versões no catálogo atual.</p></div>
+<div class="version-panel">
+<div class="version-key"><span class="series-agents">● Agentes</span><span class="series-skills">● Skills</span></div>
+<div class="version-scroll" tabindex="0" aria-label="Gráfico por versão, com rolagem horizontal se necessário">
+<div id="version-chart" class="version-chart" role="group" aria-label="Quantidade de agentes e skills por versão"></div>
+</div>
+<h3 id="version-detail-title" aria-live="polite"></h3>
+<ul class="version-results" id="version-results" aria-labelledby="version-detail-title"></ul>
 </div>
 </section>
 <footer class="footer"><div><strong>AI Workforce</strong><br><span>Documento de apresentação. Não executa agentes.</span></div><div id="revision"></div></footer>
@@ -102,10 +118,21 @@ $("org-groups").innerHTML=data.groups.filter(g=>g.id!=="coord").map(g=>'<button 
 $("operation-links").innerHTML=[["workflows/agent-factory.md","Agent Factory"],["docs/organization.md","Organograma"],["policies/authorization-and-evidence.md","Política de autorização"],["standards/certification-framework.md","Homologação"],["docs/architecture.md","Arquitetura"]].map(([p,t])=>sourceAnchor(p,t)).join("");
 $("revision").innerHTML='Base: '+sourceAnchor("registry/agents.yaml","catálogo "+data.revision.slice(0,7))+' · '+sourceAnchor("registry/skills.yaml","registro de skills")+' · '+sourceAnchor("README.md","README");
 group.innerHTML='<option value="">Todas as áreas</option>'+data.groups.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+' ('+g.agents.length+')</option>').join("");
+const agentVersion=$("agent-version"), skillVersion=$("skill-version");
+const skillsByVersion=Object.entries(data.skills);
+const sortedVersions=values=>[...new Set(values)].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+const agentVersions=sortedVersions(data.agents.map(a=>a.version));
+const skillVersions=sortedVersions(skillsByVersion.map(([,skill])=>skill.version));
+for(const [select,versions] of [[agentVersion,agentVersions],[skillVersion,skillVersions]]){
+  select.innerHTML='<option value="">Todas</option>'+versions.map(version=>'<option value="'+esc(version)+'">v'+esc(version)+'</option>').join("");
+  select.addEventListener("change",()=>{picker.open=true;filter()});
+}
 const searchable=a=>normalize([a.title,a.id,a.description,a.deliverable,groupById[a.group].name,...a.skills.flatMap(s=>[s,data.skills[s].title,data.skills[s].description])].join(" "));
 function filter(){
   const words=normalize(search.value).trim().split(/\s+/).filter(Boolean);
-  visible=data.agents.filter(a=>(!group.value||a.group===group.value)&&words.every(w=>searchable(a).includes(w)));
+  visible=data.agents.filter(a=>(!group.value||a.group===group.value)&&
+    (!agentVersion.value||a.version===agentVersion.value)&&
+    (!skillVersion.value||a.skills.some(id=>data.skills[id].version===skillVersion.value))&&words.every(w=>searchable(a).includes(w)));
   if(!visible.some(a=>a.id===current)) current=visible[0]?.id||null;
   $("result-count").textContent=visible.length+" de "+data.agents.length+" agentes";
   renderSelection();
@@ -115,7 +142,7 @@ function renderSelection(){
   const a=data.agents.find(item=>item.id===current);
   label.textContent=a ? a.title : "Selecionar especialista";
   if(!visible.length) list.innerHTML='<p class="count">Nenhum agente encontrado.</p>';
-  if(!a){profile.innerHTML='<div class="empty"><h3>Nenhum agente encontrado</h3><p>Altere a busca ou a área de atuação.</p><button class="btn btn-outline" id="reset" type="button" style="margin-top:16px">Limpar filtros</button></div>';return}
+  if(!a){profile.innerHTML='<div class="empty"><h3>Nenhum agente encontrado</h3><p>Altere a busca ou os filtros de área e versão.</p><button class="btn btn-outline" id="reset" type="button" style="margin-top:16px">Limpar filtros</button></div>';return}
   const g=groupById[a.group];
   profile.innerHTML='<div class="profile-top"><div class="profile-topline"><span class="avatar" data-group="'+esc(a.group)+'" aria-hidden="true">'+g.icon+'</span><div style="flex:1"><div class="role-meta">'+esc(g.name)+'</div><div class="version">v'+esc(a.version)+' · '+esc(a.id)+'</div></div><span class="pill">'+esc(statusLabel(a.status))+'</span></div><h3 id="profile-title" tabindex="-1">'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p></div><div class="profile-body"><div class="detail-grid"><div class="detail-box"><div class="kicker">Entregável</div><p>'+esc(a.deliverable)+'</p></div><div class="detail-box"><div class="kicker">Alçada e escalonamento</div><p>'+esc(a.authority)+'</p></div></div>'+(a.responsibilities?'<p class="responsibility">'+esc(a.responsibilities)+'</p>':'')+'<div class="skills-title"><h4>Competências declaradas</h4><span class="pill">'+esc(skillLabel(a.skills.length))+'</span></div>'+a.skills.map(skillCard).join("")+'<div class="profile-actions"><button class="btn btn-dark" id="copy-agent" type="button">Copiar pedido ao agente <span aria-hidden="true">⧉</span></button><a class="btn btn-outline" href="'+esc(link(a.path+"/identity.md"))+'" target="_blank" rel="noopener">Identidade ↗</a><a class="btn btn-outline" href="'+esc(link(a.path+"/instructions.md"))+'" target="_blank" rel="noopener">Instruções ↗</a></div></div>';
 }
@@ -152,7 +179,64 @@ picker.addEventListener("keydown",event=>{
 list.addEventListener("click",e=>{const b=e.target.closest("[data-agent]");if(b)choose(b.dataset.agent)});
 $("org-groups").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(b){group.value=b.dataset.filter;search.value="";picker.open=true;filter();document.getElementById("equipe").scrollIntoView();group.focus({preventScroll:true})}});
 $("copy-starter").addEventListener("click",()=>copy($("starter").value));
-profile.addEventListener("click",e=>{if(e.target.closest("#reset")){search.value="";group.value="";filter();search.focus()}if(e.target.closest("#copy-agent")){const a=data.agents.find(x=>x.id===current);copy("Consulte TGOAlmeida/ai-workforce na revisão "+data.revision+" e respeite AGENTS.md.\nAtue como "+a.title+" ("+a.path+").\nCarregue identity.md, instructions.md, agent.yaml, guardrails.yaml e as SKILL.md declaradas.\nProjeto: [nome]\nObjetivo/entregável: [pedido]\nContexto e fontes autorizadas: [referências]\nEntregue evidências, lacunas e decisões pendentes. Não realize ações externas sem autorização compatível.")}});
+profile.addEventListener("click",e=>{if(e.target.closest("#reset")){search.value="";group.value="";agentVersion.value="";skillVersion.value="";filter();search.focus()}if(e.target.closest("#copy-agent")){const a=data.agents.find(x=>x.id===current);copy("Consulte TGOAlmeida/ai-workforce na revisão "+data.revision+" e respeite AGENTS.md.\nAtue como "+a.title+" ("+a.path+").\nCarregue identity.md, instructions.md, agent.yaml, guardrails.yaml e as SKILL.md declaradas.\nProjeto: [nome]\nObjetivo/entregável: [pedido]\nContexto e fontes autorizadas: [referências]\nEntregue evidências, lacunas e decisões pendentes. Não realize ações externas sem autorização compatível.")}});
+const chart=$("version-chart"), results=$("version-results");
+const versions=sortedVersions([...agentVersions,...skillVersions]);
+const snapshots=versions.map(version=>({
+ version,
+ agents:data.agents.filter(agent=>agent.version===version),
+ skills:skillsByVersion.filter(([,skill])=>skill.version===version)
+}));
+const series=[["agents","Agentes","#176c59",-.16],["skills","Skills","#7745a0",.16]];
+const largest=Math.max(1,...snapshots.flatMap(entry=>[entry.agents.length,entry.skills.length]));
+const interval=Math.max(1,Math.ceil(largest/4));
+const scale=interval*4;
+const x=(index,offset=0)=>100*(index+.5+offset)/versions.length;
+const y=count=>92-84*count/scale;
+chart.style.setProperty("--chart-width",Math.max(290,versions.length*84)+"px");
+const grid=Array.from({length:5},(_,index)=>{
+ const count=index*interval;
+ return '<div class="chart-grid" style="--y:'+y(count)+'%"><span>'+count+'</span></div>';
+}).join("");
+const paths=series.map(([key,,color,offset])=>{
+ const points=snapshots.map((entry,index)=>x(index,offset)+","+y(entry[key].length)).join(" ");
+ return '<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+}).join("");
+const points=snapshots.map((entry,index)=>series.map(([key,title,,offset])=>{
+ const count=entry[key].length;
+ return '<button type="button" class="version-point series-'+key+'" data-series="'+key+'" data-index="'+index+'" aria-pressed="false" aria-label="'+esc(title+' na versão '+entry.version+': '+count)+'" style="--x:'+x(index,offset)+'%;--y:'+y(count)+'%">'+count+'</button>';
+}).join("")).join("");
+chart.innerHTML='<div class="version-plot">'+grid+'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+paths+'</svg>'+points+'</div>'+
+ snapshots.map((entry,index)=>'<span class="version-tick" style="--x:'+x(index)+'%">v'+esc(entry.version)+'</span>').join("");
+function showVersion(index,key){
+ const entry=snapshots[index];
+ const items=entry[key];
+ $("version-detail-title").textContent=(key==="agents"?"Agentes":"Skills")+" · v"+entry.version+" ("+items.length+")";
+ chart.querySelectorAll(".version-point").forEach(button=>{
+   button.setAttribute("aria-pressed", String(Number(button.dataset.index)===index && button.dataset.series===key));
+ });
+ results.innerHTML=items.length ? (key==="agents"
+   ? items.map(agent=>'<li><button type="button" data-open-agent="'+esc(agent.id)+'">'+esc(agent.title)+'</button><small>'+esc(groupById[agent.group].name)+'</small></li>').join("")
+   : items.map(([id,skill])=>'<li><strong>'+esc(skill.title)+'</strong><small>'+esc(id)+'</small></li>').join(""))
+   : '<li>Nenhum item nesta versão.</li>';
+}
+chart.addEventListener("click",event=>{
+ const point=event.target.closest(".version-point");
+ if(point) showVersion(Number(point.dataset.index),point.dataset.series);
+});
+results.addEventListener("click",event=>{
+ const button=event.target.closest("[data-open-agent]");
+ if(!button) return;
+ const agent=data.agents.find(item=>item.id===button.dataset.openAgent);
+ search.value="";
+ group.value="";
+ agentVersion.value=agent.version;
+ skillVersion.value="";
+ current=agent.id;
+ filter();
+ $("profile-title").focus();
+});
+if(snapshots.length) showVersion(snapshots.length-1,"agents");
 filter();
 </script>
 </body>
